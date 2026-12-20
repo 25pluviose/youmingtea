@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>youming</title>
+<meta name="claude:search" content="友茗堂茶館的餐廳網站原型，含首頁、最新消息與當月日曆、線上訂位表單三個頁面。木質復古風的中式食堂，可瀏覽品牌故事與精選菜色、查看公休日並預約訂位。圖片以灰色方塊代替。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--title:#64363C;--cta:#F8B500;--info:#897F2E;--bar:#d7bbbf;--ph:#cfcfcf;
+--hand:"可畫時光隸書","LiSu","STLiti","BiauKai","標楷體",serif;--sans:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font:16px/1.7 var(--sans);color:#222;background:#fff;min-width:1200px}
+button{font:inherit;cursor:pointer;border:0;background:none}
+.page{display:none}.page.on{display:block}
+.ph{background:var(--ph);color:#666;display:flex;align-items:center;justify-content:center;font-size:16px}
+/* nav */
+nav{background:var(--bar);height:64px;display:flex;align-items:center;padding:0 70px;gap:40px}
+.logo{font:48px/1 var(--hand);font-size:32px;color:#222;cursor:pointer;letter-spacing:2px}
+.menu{display:flex;gap:30px;margin-left:auto;margin-right:200px}
+.menu a{font:24px var(--hand);font-size:20px;color:#222;cursor:pointer}
+.tools{display:flex;align-items:center;gap:8px}
+.tools svg{width:24px;height:24px;cursor:pointer}
+.tools input{border:0;border-bottom:2px solid #222;background:transparent;width:150px;font:16px var(--sans);outline:none;padding:2px 4px}
+.tools input::placeholder{color:#8a7a7d}
+.crumb{background:#eee9e5;padding:6px 15px;font-size:16px}
+.crumb a{cursor:pointer}
+/* generic */
+.wrap{padding:0 125px}
+.blk{margin-bottom:120px}
+h1.t{font:48px/1.3 var(--hand);color:#222}
+h2.s{font:24px/1.4 var(--hand);color:#222;text-align:center}
+/* hero */
+.hero{position:relative;height:460px;margin-bottom:120px}
+.hero .ph{position:absolute;inset:0;display:none}.hero .ph.on{display:flex}
+.hero .next{position:absolute;right:20px;top:50%;width:44px;height:44px;color:#fff;font-size:34px;line-height:1;transform:translateY(-50%)}
+.dots{position:absolute;right:20px;bottom:16px;display:flex;gap:8px}
+.dots i{width:30px;height:4px;background:#fff;opacity:.5;cursor:pointer}.dots i.on{opacity:1}
+/* story */
+.story{display:flex;flex-direction:column;gap:35px;align-items:center}
+.card1{display:flex;gap:35px;align-items:center;width:100%;justify-content:center;cursor:pointer}
+.card1 .ph{width:360px;height:224px}
+.verse{font:24px/2.2 var(--hand);text-align:center;color:var(--title);width:360px}
+.card2{width:640px;margin-right:auto;margin-left:0;cursor:pointer}
+.card2 .ph{height:260px;margin-bottom:35px}
+.card2 p{font:16px/1.9 var(--hand);color:var(--title)}
+/* menu */
+.strip{display:flex;gap:20px;height:420px;margin-bottom:120px}
+.strip .l{width:220px;flex:none;background:#eee9e5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.strip .l b{font:italic 56px var(--sans);font-family:"Brush Script MT","Segoe Script",cursive;color:#222;font-weight:400}
+.cta{background:var(--cta);color:#222;border-radius:22px;padding:8px 28px;font-weight:700;box-shadow:0 0 10px rgba(248,181,0,.5)}
+.strip .ph{flex:1;cursor:pointer}
+/* news */
+.news{display:flex;gap:20px;align-items:center}
+.nbig{width:560px;border:1px solid #c9b79a;border-radius:24px;overflow:hidden;flex:none}
+.nbig .ph{height:180px}
+.nbig p{padding:14px 16px;text-align:center;font:16px/1.7 var(--hand);color:var(--title)}
+.narr{font-size:28px;padding:0 6px}
+.nsm{flex:1;display:flex;gap:20px;align-items:flex-start}
+.nsm div{flex:1;border:1px solid #c9b79a;border-radius:24px;overflow:hidden;cursor:pointer}
+.nsm .ph{height:160px}
+.nsm p{padding:10px 8px;text-align:center;font:16px/1.6 var(--hand);color:var(--title)}
+.cal{position:relative}
+.cal .head{display:flex;align-items:center;justify-content:space-between}
+.cal .mon{font:48px var(--hand);color:var(--title);margin-right:60px}
+.legend{position:absolute;left:0;top:70px;text-align:center;color:var(--bar);font:700 16px/1.4 var(--sans);width:40px}
+.legend i{display:block;width:36px;height:36px;border-radius:50%;background:var(--bar);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);width:760px;margin:30px auto 0;text-align:center;row-gap:14px}
+.grid .d{font:700 16px var(--sans);letter-spacing:2px}
+.grid .c{height:44px;line-height:44px;font-size:20px}
+.grid .c.off{background:var(--bar);border-radius:22px}
+.float{position:fixed;right:40px;bottom:30px;z-index:5;background:var(--cta);color:#222;border-radius:30px;padding:16px 28px;font-weight:700;box-shadow:0 0 14px rgba(248,181,0,.6)}
+/* booking */
+.book{display:flex;height:540px;margin-bottom:30px}
+.book .ph{flex:1.1}
+.form{width:560px;padding:0 100px 0 100px;display:flex;flex-direction:column;gap:22px;justify-content:center}
+.row{display:flex;gap:18px;align-items:center}
+.row svg{width:40px;height:40px;flex:none}
+.f{flex:1;border:2px solid #111;border-radius:12px;height:54px;padding:4px 10px;font:16px var(--sans);background:#fff;color:#222;width:100%}
+.form .send{align-self:flex-end;background:var(--cta);border-radius:34px;padding:0 24px;height:68px;font-weight:700;box-shadow:0 0 10px rgba(248,181,0,.6)}
+/* footer */
+footer{background:linear-gradient(#fff,var(--bar));padding:50px 125px 20px;color:var(--info)}
+.fl{text-align:center;margin-bottom:30px}
+.fl .logo{font-size:48px;display:block;margin-bottom:20px;cursor:default}
+.fl button{margin:0 8px}
+.fl .o{background:#fff;border:2px solid var(--cta)}
+.fcols{display:flex;gap:80px;justify-content:center}
+.fcols>div{width:440px}
+.fcols p{margin-bottom:20px}
+.soc{display:flex;gap:12px}.soc svg{width:36px;height:36px;cursor:pointer;fill:none;stroke:var(--info);stroke-width:2}
+.cp{text-align:center;margin-top:20px;font:14px var(--hand);color:var(--info)}
+#toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#222;color:#fff;padding:18px 36px;border-radius:12px;display:none;z-index:99;font-size:20px}
+</style>
+</head>
+<body>
+
+<!-- 首頁 -->
+<section class="page on" id="home">
+  <div class="slot-nav"></div>
+  <div class="hero">
+    <div class="ph on">圖片</div><div class="ph">圖片</div><div class="ph">圖片</div><div class="ph">圖片</div><div class="ph">圖片</div>
+    <button class="next" data-go="todo" aria-label="本季主打商品">&#10095;</button>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="wrap story blk">
+    <h2 class="s" style="margin-bottom:0">故事story</h2>
+    <div class="card1" data-go="todo">
+      <div class="verse">十年以上的歷史，<br>安靜的街口留下文化的痕跡，<br>將為每個駐留的人有一瞬平靜，<br>幸運與你相遇，<br>友誼的連結、品茗的餘韻<br>友茗堂茶館歡迎你。</div>
+      <div class="ph">圖片</div>
+    </div>
+    <div class="card2" data-go="todo">
+      <div class="ph">圖片</div>
+      <p>本店使用木質調復古風，讓你回到1987年。<br>適合一家大小來聚餐、各式餐飲，同學會/小組會議/生日會…好去處<br>有半開放式小包廂，還有提供包場服務</p>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="l"><b>Menu</b><button class="cta" data-go="todo">查看更多</button></div>
+    <div class="ph" data-go="todo">圖片</div><div class="ph" data-go="todo">圖片</div><div class="ph" data-go="todo">圖片</div><div class="ph" data-go="todo">圖片</div>
+  </div>
+  <div class="slot-foot" data-top="1"></div>
+</section>
+
+<!-- 分頁1 最新消息 -->
+<section class="page" id="news">
+  <div class="slot-nav"></div>
+  <div class="crumb"><a data-go="home">首頁</a>/最新消息</div>
+  <div class="wrap blk" style="margin-top:30px;margin-bottom:60px">
+    <h1 class="t" style="margin-bottom:20px">最新消息News</h1>
+    <div class="news">
+      <div class="nbig"><div class="ph">圖片</div><p id="nbp"></p></div>
+      <button class="narr" id="narr" aria-label="下一則">&#10095;</button>
+      <div class="nsm" id="nsm"></div>
+    </div>
+  </div>
+  <div class="wrap blk cal">
+    <div class="head"><h1 class="t">當月月曆Monthly calendar</h1><div class="mon">12 Dec</div></div>
+    <div class="legend"><i></i>公<br>休</div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <button class="float" data-go="book">訂位</button>
+  <div class="slot-foot"></div>
+</section>
+
+<!-- 分頁2 預約 -->
+<section class="page" id="book">
+  <div class="slot-nav"></div>
+  <div class="crumb"><a data-go="home">首頁</a>/預約</div>
+  <div class="book" style="margin-top:30px">
+    <div class="ph">圖片</div>
+    <form class="form" id="bf" novalidate>
+      <div class="row"><svg viewBox="0 0 40 40"><circle cx="20" cy="12" r="9"/><path d="M2 38c0-10 8-14 18-14s18 4 18 14z"/></svg><select class="f"><option>（文字）</option></select></div>
+      <div class="row"><svg viewBox="0 0 40 40" fill="none" stroke="#000" stroke-width="4"><circle cx="20" cy="20" r="17"/><path d="M20 8v13l8 6"/></svg><select class="f"><option>（文字）</option></select></div>
+      <div class="row"><svg viewBox="0 0 40 40"><path d="M3 8h34v28H3z"/><path d="M3 8h34v8H3z" fill="#000"/><path d="M11 3v8M29 3v8" stroke="#000" stroke-width="3"/><path d="M8 20h24v12H8z" fill="#fff"/></svg><input class="f" placeholder="YY/MM/DD"></div>
+      <div class="row" style="padding-left:58px"><input class="f" placeholder="姓First Name"><input class="f" placeholder="名Last Name"></div>
+      <div class="row" style="padding-left:58px"><input class="f" type="email" placeholder="電子郵件Email"></div>
+      <div class="row" style="padding-left:58px"><input class="f" style="flex:none;width:80px" value="(+886)"><input class="f" type="tel"></div>
+      <button class="send" type="submit">送出預約SEND</button>
+      <p id="bmsg" role="status" style="align-self:flex-end;color:var(--info);min-height:1.7em"></p>
+    </form>
+  </div>
+  <div class="slot-foot"></div>
+</section>
+
+<template id="tn">
+<nav>
+  <span class="logo" data-go="home">友茗堂茶館</span>
+  <div class="menu"><a data-go="todo">環境介紹</a><a data-go="todo">交通方式</a><a data-go="todo">聯絡我們</a></div>
+  <div class="tools">
+    <svg data-go="todo" viewBox="0 0 24 24"><circle cx="12" cy="7" r="5"/><path d="M2 23c0-6 4-8 10-8s10 2 10 8z"/></svg>
+    <svg data-go="todo" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
+    <input placeholder="素食、飲品...." data-search>
+  </div>
+</nav>
+</template>
+
+<template id="tf">
+<footer>
+  <div class="fl top-only">
+    <span class="logo">友茗堂<br>茶館</span>
+    <button class="cta" data-go="book">訂位</button><button class="cta o" data-go="news">最新公告</button>
+  </div>
+  <div class="fcols">
+    <div><p>Minimum Spend: NT$100 per person. No service charge.<br>每人低消新台幣 100 元，無需另付服務費。</p><p>Closed on Varying Days<br>不定期公休</p></div>
+    <div><p>星期一Mon. - 星期日Sun. 上午11:00 - 下午21:30</p><p>電話TEL：02-2297-8235</p>
+      <div class="soc">
+        <svg data-go="todo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg>
+        <svg data-go="todo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M13 21v-8h3M13 13h-2M13 13v-2c0-2 1-3 3-3"/></svg>
+        <svg data-go="todo" viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      </div></div>
+  </div>
+  <div class="cp">Copyright © 2026 You Ming Tang All Rights Reserved.</div>
+</footer>
+</template>
+
+<div id="toast">此頁尚未製作</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$$('.slot-nav').forEach(e=>e.append($('#tn').content.cloneNode(true)));
+$$('.slot-foot').forEach(e=>{const f=$('#tf').content.cloneNode(true);if(!e.dataset.top)$('.top-only',f).remove();e.append(f)});
+let tt;
+function todo(){const t=$('#toast');t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',1600)}
+function go(id){if(id==='todo')return todo();$$('.page').forEach(p=>p.classList.toggle('on',p.id===id));scrollTo(0,0)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
+$$('[data-search]').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')todo()}));
+/* hero */
+const hs=$$('.hero .ph'),dt=$$('.dots i');
+dt.forEach((d,i)=>d.onclick=()=>{hs.forEach((s,j)=>s.classList.toggle('on',i===j));dt.forEach((x,j)=>x.classList.toggle('on',i===j))});
+/* news */
+let items=['12月公休：<br>營業時間為早上11點到下午6:30<br>12.13.14.15.16.17.18.19.31','全新造景，屬於你的中式…','新推出！歡迎光臨本館…','趕快來～～新推風味套餐…'];
+function renderNews(){
+  $('#nbp').innerHTML=items[0];
+  $('#nsm').innerHTML=items.slice(1).map(t=>`<div data-go="todo"><div class="ph">圖片</div><p>${t.replace(/<br>.*/,'…')}<br>(查看更多)</p></div>`).join('');
+}
+$('#narr').onclick=()=>{items.push(items.shift());renderNews()};
+renderNews();
+/* calendar: 2026-12, 1號為週二 */
+const off=[12,13,14,15,16,17,18,19,31];
+let h='';'SMTWTFS'.split('').forEach(d=>h+=`<div class="d">${d}</div>`);
+for(let i=0;i<2;i++)h+='<div></div>';
+for(let d=1;d<=31;d++)h+=`<div class="c${off.includes(d)?' off':''}">${d}</div>`;
+$('#grid').innerHTML=h;
+/* booking form */
+const bf=$('#bf'),bm=$('#bmsg'),[fS,fT,fD,fF,fL,fM,fC,fP]=$$('#bf .f');
+[fD,fF,fL,fM,fP].forEach(x=>x.required=true);
+let db=null;
+let uid=null;
+try{window.claude&&Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{if(d&&u){uid=await u.id();db=d}}).catch(()=>{})}catch(e){}
+bf.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!bf.checkValidity()){bf.reportValidity();return}
+  if(!db){bm.textContent='送出失敗，請稍後再試';return}
+  try{
+    await db.collection('reservations/'+uid+'/items').add({party:fS.value,time:fT.value,date:fD.value,firstName:fF.value,lastName:fL.value,email:fM.value,phone:fC.value+fP.value,createdAt:Date.now()});
+    bm.textContent='已送出';bf.reset();
+  }catch(err){bm.textContent='送出失敗，請稍後再試'}
+});
+</script>
+</body>
+</html>
